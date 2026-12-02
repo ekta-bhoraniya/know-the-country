@@ -35,5 +35,5 @@ fs.writeFileSync(R+'robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${SITE}site
 fs.writeFileSync(R+'sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod><changefreq>monthly</changefreq></url>\n</urlset>\n`);
 // index.html is the full page for hosting. build/artifact.html is the same page without the
 // document wrapper, for hosts that add their own (such as a claude.ai artifact).
-fs.writeFileSync(R+'index.html','<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+html.replace('<main id="app">','</head>\n<body>\n<main id="app">')+'\n</body>\n</html>\n');
+fs.writeFileSync(R+'index.html','<!doctype html>\n<html lang="en" data-theme="dark">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+html.replace('<main id="app">','</head>\n<body>\n<main id="app">')+'\n</body>\n</html>\n');
 fs.writeFileSync(B+'artifact.html',html);console.error('index.html',Math.round(html.length/1024),'KB,',Object.keys(meta).length,'countries');
